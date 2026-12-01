@@ -42,7 +42,7 @@ public class GestionComptes {
     
 
     // 3. Lister les colonnes
-   public List<String> colonnes() throws Exception {
+   public List<String>Supprimercolonnes() throws Exception {
     List<String> liste = new ArrayList<>();
 
     try (Connection cx = bd.ouvrir();
@@ -142,5 +142,32 @@ public int supprimer(String numero) throws Exception {
 
 public int supprimerSoldesNuls() throws Exception {
     return executer("DELETE FROM compte WHERE solde = 0");
+}
+public void ajouterColonne(String definition) throws Exception {
+    executer("ALTER TABLE compte ADD COLUMN " + definition);
+}
+
+public void modifierColonne(String definition) throws Exception {
+    executer("ALTER TABLE compte MODIFY COLUMN " + definition);
+}
+
+public void renommerColonne(String ancien, String nouveau) throws Exception {
+    executer("ALTER TABLE compte RENAME COLUMN " + ancien + " TO " + nouveau);
+}
+
+public void supprimerColonne(String nom) throws Exception {
+    executer("ALTER TABLE compte DROP COLUMN " + nom);
+}
+
+public List<String> colonnes() throws Exception {
+    List<String> liste = new ArrayList<>();
+    try (Connection cx = bd.ouvrir();
+         Statement st = cx.createStatement();
+         ResultSet rs = st.executeQuery("SHOW COLUMNS FROM compte")) {
+        while (rs.next()) {
+            liste.add(rs.getString("Field") + " " + rs.getString("Type"));
+        }
+    }
+    return liste;
 }
 }
