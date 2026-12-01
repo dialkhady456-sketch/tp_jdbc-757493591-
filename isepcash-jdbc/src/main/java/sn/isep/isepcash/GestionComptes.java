@@ -125,4 +125,15 @@ public Map<String, long[]> statistiquesParType() throws Exception {
     }
     return map;
 }
+public int deposer(String numero, long montant) throws Exception {
+    return executer("UPDATE compte SET solde = solde + " + montant + " WHERE numero = '" + numero + "'");
+}
+
+public int changerTitulaire(String numero, String titulaire) throws Exception {
+    return executer("UPDATE compte SET titulaire = '" + titulaire + "' WHERE numero = '" + numero + "'");
+}
+
+public int bonusParType(String type, long bonus) throws Exception {
+    return executer("UPDATE compte SET solde = solde + " + bonus + " WHERE type = '" + type + "'");
+}
 }
