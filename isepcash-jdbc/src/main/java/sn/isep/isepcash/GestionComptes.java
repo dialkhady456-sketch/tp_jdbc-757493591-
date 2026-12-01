@@ -136,4 +136,11 @@ public int changerTitulaire(String numero, String titulaire) throws Exception {
 public int bonusParType(String type, long bonus) throws Exception {
     return executer("UPDATE compte SET solde = solde + " + bonus + " WHERE type = '" + type + "'");
 }
+public int supprimer(String numero) throws Exception {
+    return executer("DELETE FROM compte WHERE numero = '" + numero + "'");
+}
+
+public int supprimerSoldesNuls() throws Exception {
+    return executer("DELETE FROM compte WHERE solde = 0");
+}
 }

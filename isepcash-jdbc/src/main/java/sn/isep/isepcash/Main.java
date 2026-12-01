@@ -10,12 +10,18 @@ public class Main {
         gestion.ajouter(new Compte("781112233", "Moussa Fall", "PRM", 300000));
         gestion.ajouter(new Compte("701234500", "Fatou Sarr", "MAR", 15000));
         gestion.ajouter(new Compte("761010101", "Ibrahima Ndiaye", "STD", 0));
-        gestion.ajouter(new Compte("751112222","Khady Ba", "PRM", 0));
+        gestion.ajouter(new Compte("751112222", "Khady Ba", "PRM", 0));
 
-        System.out.println("Depot sur 761010101 : " + gestion.deposer("761010101", 50000) + " ligne(s)");
-        System.out.println("Depot sur 700000000 : " + gestion.deposer("700000000", 50000) + " ligne(s)");
-        System.out.println("Nouveau titulaire : " + gestion.changerTitulaire("701234500", "Fatou Sarr Diallo") + " ligne(s)");
-        System.out.println("Bonus PRM : " + gestion.bonusParType("PRM", 1000) + " ligne(s)");
+        // Partie 6
+        gestion.deposer("761010101", 50000);
+        gestion.changerTitulaire("701234500", "Fatou Sarr Diallo");
+        gestion.bonusParType("PRM", 1000);
+
+        // Partie 7
+        System.out.println("Suppression 751112222 : " + gestion.supprimer("751112222") + " ligne(s)");
+        System.out.println("Suppression 751112222 : " + gestion.supprimer("751112222") + " ligne(s)");
+        gestion.deposer("701234500", -15000);
+        System.out.println("Soldes nuls supprimés : " + gestion.supprimerSoldesNuls());
 
         for (Compte c : gestion.lister()) {
             System.out.println(c);
