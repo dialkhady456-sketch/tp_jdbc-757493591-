@@ -57,4 +57,30 @@ public class GestionComptes {
 
     return liste;
 }
+public Compte trouver(String numero) throws Exception {
+        try (Connection cx = bd.ouvrir();
+             Statement st = cx.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM compte WHERE numero = '" + numero + "'")) {
+            if (rs.next()) {
+                return new Compte(
+                    rs.getString("numero"),
+                    rs.getString("titulaire"),
+                    rs.getString("type"),
+                    rs.getLong("solde"));
+            }
+            return null;
+        }
+    }
+
+    public boolean ajouter(Compte c) throws Exception {
+        if (trouver(c.getNumero()) != null) {
+            return false;
+        }
+        String sql = "INSERT INTO compte (numero, titulaire, type, solde) VALUES ('"
+                + c.getNumero() + "', '"
+                + c.getTitulaire() + "', '"
+                + c.getType() + "', "
+                + c.getSolde() + ")";
+        return executer(sql) == 1;
+    }
 }
