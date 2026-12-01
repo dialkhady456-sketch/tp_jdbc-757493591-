@@ -4,7 +4,9 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GestionComptes {
 
@@ -83,4 +85,44 @@ public Compte trouver(String numero) throws Exception {
                 + c.getSolde() + ")";
         return executer(sql) == 1;
     }
+    private List<Compte> selectionner(String sql) throws Exception {
+    List<Compte> liste = new ArrayList<>();
+    try (Connection cx = bd.ouvrir();
+         Statement st = cx.createStatement();
+         ResultSet rs = st.executeQuery(sql)) {
+        while (rs.next()) {
+            liste.add(new Compte(
+                rs.getString("numero"),
+                rs.getString("titulaire"),
+                rs.getString("type"),
+                rs.getLong("solde")));
+        }
+    }
+    return liste;
+}
+
+public List<Compte> lister() throws Exception {
+    return selectionner("SELECT * FROM compte ORDER BY numero");
+}
+
+public List<Compte> listerParType(String type) throws Exception {
+    return selectionner("SELECT * FROM compte WHERE type = '" + type + "' ORDER BY solde DESC");
+}
+
+public List<Compte> soldeAuMoins(long seuil) throws Exception {
+    return selectionner("SELECT * FROM compte WHERE solde >= " + seuil + " ORDER BY numero");
+}
+
+public Map<String, long[]> statistiquesParType() throws Exception {
+    Map<String, long[]> map = new LinkedHashMap<>();
+    try (Connection cx = bd.ouvrir();
+         Statement st = cx.createStatement();
+         ResultSet rs = st.executeQuery(
+            "SELECT type, COUNT(*) AS nombre, SUM(solde) AS total FROM compte GROUP BY type ORDER BY type")) {
+        while (rs.next()) {
+            map.put(rs.getString("type"), new long[]{rs.getLong("nombre"), rs.getLong("total")});
+        }
+    }
+    return map;
+}
 }
